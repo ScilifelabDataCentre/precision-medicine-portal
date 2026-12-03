@@ -1,7 +1,7 @@
 # Pinned by digest for reproducible builds; the tag is kept for readability.
-# Renovate maintains both the tag and the digest (see renovate.json). The
+# Renovate maintains both the tag and the digest (see .github/renovate.jsonc). The
 # digest is the multi-arch image index, so amd64 + arm64 builds are preserved.
-FROM node:26-alpine@sha256:aadf416b2cdce311a8811ba3f0608a61b77dbf997500e2eafe781b51f6a0b019 AS base
+FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS base
 
 # 1. Install dependencies only when needed
 FROM base AS deps
@@ -32,6 +32,11 @@ FROM base AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
+
+# The app runs with plain `node server.js`; npm is only needed in the deps and
+# builder stages. Removing it keeps npm's bundled dependencies (undici, tar,
+# brace-expansion, ...) out of the shipped image and its vulnerability scans.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 RUN addgroup -g 1001 -S nodejs
 RUN adduser -S nextjs -u 1001
