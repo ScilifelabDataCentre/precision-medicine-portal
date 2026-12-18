@@ -1,7 +1,7 @@
 # Pinned by digest for reproducible builds; the tag is kept for readability.
 # Renovate maintains both the tag and the digest (see .github/renovate.jsonc). The
 # digest is the multi-arch image index, so amd64 + arm64 builds are preserved.
-FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS base
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS base
 
 # 1. Install dependencies only when needed
 FROM base AS deps
